@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>File System + Deadlock Detector</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>File System Explorer + Deadlock Detector</h1>
+    <p class="subtitle">OS &amp; Data Structures Simulation</p>
+  </header>
+
+  <main class="layout">
+
+    <!-- LEFT: File System -->
+    <section class="panel" id="fs-panel">
+      <div class="panel-title">File system explorer</div>
+      <div class="ctrl">
+        <select id="proc-sel"></select>
+        <button class="btn success" onclick="lockSelected()">Lock file</button>
+        <button class="btn danger"  onclick="unlockSelected()">Unlock</button>
+        <button class="btn"         onclick="addFile()">+ File</button>
+      </div>
+      <div id="fs-tree"></div>
+    </section>
+
+    <!-- RIGHT: Processes -->
+    <section class="panel" id="proc-panel">
+      <div class="panel-title">Active processes</div>
+      <div class="ctrl">
+        <button class="btn"        onclick="addProcess()">+ Process</button>
+        <button class="btn danger" onclick="killSelected()">Kill process</button>
+        <button class="btn"        onclick="releaseAll()">Release all locks</button>
+      </div>
+      <div id="proc-list"></div>
+      <div class="info-row" style="margin-top:14px">
+        <div class="stat"><div class="stat-val" id="stat-procs">0</div><div class="stat-lbl">processes</div></div>
+        <div class="stat"><div class="stat-val" id="stat-locks">0</div><div class="stat-lbl">locked files</div></div>
+        <div class="stat"><div class="stat-val" id="stat-wait">0</div><div class="stat-lbl">waiting</div></div>
+      </div>
+    </section>
+
+    <!-- FULL WIDTH: Deadlock Detector -->
+    <section class="panel full" id="dl-panel">
+      <div class="panel-title">Deadlock detector — resource allocation graph</div>
+      <div class="ctrl">
+        <button class="btn"         onclick="simulateDeadlock()">Simulate deadlock</button>
+        <button class="btn success" onclick="detectDeadlock()">Run detection</button>
+        <button class="btn danger"  onclick="resolveDeadlock()">Resolve deadlock</button>
+        <button class="btn"         onclick="resetAll()">Reset all</button>
+      </div>
+      <div class="rag-wrap">
+        <canvas id="rag-canvas"></canvas>
+      </div>
+      <div id="dl-result" class="result idle">No analysis run yet — click Run detection.</div>
+      <div class="log" id="log"></div>
+    </section>
+
+  </main>
+
+  <script src="data.js"></script>
+  <script src="fs.js"></script>
+  <script src="processes.js"></script>
+  <script src="deadlock.js"></script>
+  <script src="rag.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
